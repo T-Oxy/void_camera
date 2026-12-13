@@ -1,0 +1,66 @@
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#111;color:#f0f0f0;accent-color:#f2f2f2}
+*{box-sizing:border-box}
+body{margin:0}
+[hidden]{display:none!important}
+button,select,a{font:inherit;color:inherit}
+button,select{border:0;background:transparent;min-height:44px}
+button,a,select{cursor:pointer}
+button{padding:0 8px}
+button:disabled{opacity:.38;cursor:default}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#studio{height:100dvh;display:grid;grid-template-rows:auto minmax(100px,1fr) auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:14px;padding:0 14px;border-bottom:1px solid #383838}
+h1{font:600 1rem ui-monospace,monospace;margin:0 auto 0 0}
+#signal{color:#bdbdbd;font-size:.75rem}
+#clean,.secondary{font-size:.75rem}
+#stage{position:relative;min-width:0;min-height:0;background:#050505;isolation:isolate;display:grid;place-items:center;overflow:hidden}
+#output{width:100%;height:100%;min-height:0;object-fit:contain;position:absolute;inset:0}
+#idle{z-index:1;text-align:center;padding:16px}
+#idle p,#notice,#save-note{font-size:.78rem;color:#bdbdbd;margin:8px 0 0}
+.primary{background:#eee;color:#131313;font-weight:650;padding:0 18px;border-radius:3px}
+#time{position:absolute;top:10px;left:10px;padding:5px 8px;background:#171717;color:#fff;font: .82rem ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#time::before{content:"";display:inline-block;width:8px;height:8px;background:#f03c43;border-radius:50%;margin-right:7px}
+#controls{width:100%;max-width:510px;margin-inline:auto;border-top:1px solid #383838;padding:0 12px;min-width:0}
+#modes{display:flex;overflow-x:auto;gap:2px;border-bottom:1px solid #383838}
+#modes button{white-space:nowrap;flex:1;color:#bdbdbd}
+#modes button[aria-pressed="true"]{color:#fff;box-shadow:inset 0 -2px #eee}
+.settings,.secondary{display:flex;align-items:center;justify-content:space-between}
+.settings,.capture,.secondary{border-bottom:1px solid #383838}
+.settings select{padding-inline:4px}
+#panel{max-height:min(31dvh,280px);overflow:auto;border-bottom:1px solid #383838}
+#params label{display:grid;grid-template-columns:minmax(100px,1fr) 2fr 3ch;align-items:center;gap:8px;min-height:44px;font-size:.84rem}
+#params input{min-width:0;width:100%;min-height:32px}
+#params output{font-variant-numeric:tabular-nums;text-align:right}
+#params select{grid-column:2/4}
+.capture{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));justify-items:center;align-items:center;padding:6px 0}
+#record{display:grid;place-items:center;width:52px;height:52px;border:2px solid #ddd;border-radius:50%;padding:0}
+#record span{width:34px;height:34px;border-radius:50%;background:#f03c43}
+#record[data-active] span{width:22px;height:22px;border-radius:3px}
+#mic[aria-pressed=true],#mirror[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+#notice{margin:0;line-height:1.45}
+#notice:not(:empty){padding:6px 0}
+#restore{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+#studio.clean{grid-template-rows:minmax(0,1fr);padding:0}
+.clean header,.clean #controls,.clean #time,.clean #idle{display:none}
+dialog{width:min(94vw,520px);max-height:92dvh;border:1px solid #555;background:#161616;color:#f2f2f2;padding:14px}
+dialog::backdrop{background:#000b}
+.dialog-head,.dialog-actions{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dialog-head strong{font-size:.82rem;overflow-wrap:anywhere}
+.dialog-actions a{display:inline-grid;place-items:center;min-height:44px}
+dialog img,dialog video{width:100%;max-height:58dvh;object-fit:contain;background:#050505}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (min-width:850px), (orientation:landscape) and (max-height:600px){
+ #studio{grid-template-columns:minmax(0,1fr) minmax(275px,32%);grid-template-rows:auto minmax(0,1fr)}
+ header{grid-column:1/-1}
+ #controls{border-top:0;border-left:1px solid #383838;max-width:none;overflow:auto}
+ #studio.clean{grid-template-columns:1fr;grid-template-rows:1fr}
+}
+button,select,a{touch-action:manipulation}
+select{background-color:#111;color:#f0f0f0}
+#panel,dialog{overscroll-behavior:contain}
+dialog img{height:auto}
+@media (hover:hover){
+ button:hover:not(:disabled),a:hover,select:hover:not(:disabled){background-color:#292929}
+ .primary:hover:not(:disabled){background-color:#ccc}
+ #restore:hover:not(:disabled){background:none}
+}

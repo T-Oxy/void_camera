@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<meta name="description" content="カメラ映像を円、モザイク、文字に組み替えて撮る。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; media-src 'self' blob:; img-src 'self' blob:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>void_camera</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<div id="studio">
+  <header>
+    <h1 translate="no">void_camera</h1>
+    <span id="signal">待機中</span>
+    <button id="clean" title="映像だけを表示" aria-label="映像だけを表示">表示を隠す</button>
+  </header>
+  <main id="stage" aria-label="加工映像">
+    <canvas id="output" width="720" height="1280" aria-label="加工済みのプレビュー"></canvas>
+    <video id="source" muted playsinline autoplay hidden></video>
+    <div id="idle">
+      <button id="start" class="primary">カメラを起動</button>
+      <p>カメラの使用を許可してください</p>
+    </div>
+    <div id="time" hidden aria-label="録画経過時間">00:00</div>
+    <button id="restore" aria-label="操作を表示" hidden></button>
+  </main>
+  <aside id="controls" aria-label="撮影設定">
+    <nav id="modes" aria-label="加工方式"></nav>
+    <div class="settings">
+      <button id="adjust" aria-expanded="false" aria-controls="panel">加工を調整</button>
+      <label><span class="sr">アスペクト比</span><select id="ratio"><option>9:16</option><option>16:9</option><option>1:1</option></select></label>
+      <label><span class="sr">出力解像度</span><select id="resolution"><option>720</option><option>1080</option></select><span aria-hidden="true">p</span></label>
+    </div>
+    <section id="panel" hidden aria-label="加工パラメータ">
+      <div id="params"></div><button id="reset">初期値に戻す</button>
+    </section>
+    <div class="capture">
+      <button id="flip" disabled>背面へ</button>
+      <button id="photo" disabled>PNG</button>
+      <button id="record" aria-label="録画開始" disabled><span></span></button>
+      <button id="mic" aria-pressed="false">マイク</button>
+      <button id="stop" disabled>終了</button>
+    </div>
+    <div class="secondary">
+      <button id="mirror" aria-pressed="true">前面反転</button>
+      <button id="latest" hidden>保存した映像</button>
+    </div>
+    <p id="notice" role="status"></p>
+  </aside>
+</div>
+<dialog id="save">
+  <div class="dialog-head"><strong id="filename"></strong><button id="close">閉じる</button></div>
+  <video id="playback" playsinline controls hidden></video>
+  <img id="still" width="720" height="1280" alt="保存する加工画像" hidden>
+  <div class="dialog-actions"><a id="download">ダウンロード</a><button id="share">共有・保存</button></div>
+  <p id="save-note" role="status"></p>
+</dialog>
+</body>
+</html>
