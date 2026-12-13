@@ -64,3 +64,7 @@ dialog img{height:auto}
  .primary:hover:not(:disabled){background-color:#ccc}
  #restore:hover:not(:disabled){background:none}
 }
+@media (orientation:landscape) and (max-height:600px){
+ #modes button,.capture button:not(#record){font-size:.82rem;padding-inline:4px}
+ .capture button{white-space:nowrap}
+}

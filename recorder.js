@@ -1,7 +1,7 @@
 import { release } from './media.js';
 
 const formats = [
-  'video/mp4;codecs=avc1.42001f,mp4a.40.2',
+  'video/mp4;codecs=avc1.420028,mp4a.40.2',
   'video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm'
 ];
 const limit = 180 * 1024 * 1024;
